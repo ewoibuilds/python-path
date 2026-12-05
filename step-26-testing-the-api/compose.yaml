@@ -1,0 +1,16 @@
+# Local development database for the budget tracker API.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: budget
+      POSTGRES_DB: budget
+      # Required: the stack refuses to start without it (set it in .env, never in this file).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example first)}
+    ports:
+      # Only reachable from this computer. Change POSTGRES_PORT if 5432 is already in use.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+volumes:
+  pgdata:
